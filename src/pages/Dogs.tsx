@@ -10,10 +10,26 @@ function Dogs() {
   const sort = ['default', 'name-asc', 'price-asc', 'price-desc'].includes(sortParam)
     ? sortParam
     : 'default'
+  const sizeParam = searchParams.get('size') ?? 'all'
+  const size = ['all', 'small', 'medium', 'large'].includes(sizeParam)
+    ? sizeParam
+    : 'all'
 
-  const filteredDogs = dogs.filter((dog) =>
+  const searchedDogs = dogs.filter((dog) =>
     dog.name.toLowerCase().includes(searchQuery.toLowerCase()),
   )
+  const filteredDogs = searchedDogs.filter((dog) => {
+    switch (size) {
+      case 'small':
+        return dog.weight <= 5
+      case 'medium':
+        return dog.weight > 5 && dog.weight <= 10
+      case 'large':
+        return dog.weight > 10
+      default:
+        return true
+    }
+  })
   const sortedDogs = [...filteredDogs]
 
   switch (sort) {
@@ -28,9 +44,9 @@ function Dogs() {
       break
   }
 
-  function handleSortChange(value: string) {
+  function updateSearchParam(name: 'sort' | 'size', value: string) {
     const params = new URLSearchParams(searchParams)
-    params.set('sort', value)
+    params.set(name, value)
     setSearchParams(params)
   }
 
@@ -51,12 +67,23 @@ function Dogs() {
       <select
         id="sort"
         value={sort}
-        onChange={(event) => handleSortChange(event.target.value)}
+        onChange={(event) => updateSearchParam('sort', event.target.value)}
       >
         <option value="default">Kolejność domyślna</option>
         <option value="name-asc">Nazwa A–Z</option>
         <option value="price-asc">Cena rosnąco</option>
         <option value="price-desc">Cena malejąco</option>
+      </select>
+      <label htmlFor="size">Wielkość psa</label>
+      <select
+        id="size"
+        value={size}
+        onChange={(event) => updateSearchParam('size', event.target.value)}
+      >
+        <option value="all">Wszystkie psy</option>
+        <option value="small">Małe — do 5 kg</option>
+        <option value="medium">Średnie — powyżej 5 do 10 kg</option>
+        <option value="large">Duże — powyżej 10 kg</option>
       </select>
 
       {sortedDogs.length === 0 ? (
