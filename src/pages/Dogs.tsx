@@ -54,43 +54,53 @@ function Dogs() {
 
   return (
     <>
-      <h1>Rasy psów</h1>
-      <p className="favorites-count" role="status">Ulubione rasy: {favoriteIds.length}</p>
-      <div className="search-field">
-        <label htmlFor="breed-search">Wyszukaj rasę</label>
-        <input
-          id="breed-search"
-          type="search"
-          value={searchQuery}
-          onChange={(event) => setSearchQuery(event.target.value)}
-          placeholder="Wpisz nazwę lub jej fragment"
-        />
+      <div className="page-heading">
+        <h1>Rasy psów</h1>
+        <p className="favorites-count" role="status">Ulubione rasy: {favoriteIds.length}</p>
       </div>
-      <label htmlFor="sort">Sortuj według</label>
-      <select
-        id="sort"
-        value={sort}
-        onChange={(event) => updateSearchParam('sort', event.target.value)}
-      >
-        <option value="default">Kolejność domyślna</option>
-        <option value="name-asc">Nazwa A–Z</option>
-        <option value="price-asc">Cena rosnąco</option>
-        <option value="price-desc">Cena malejąco</option>
-      </select>
-      <label htmlFor="size">Wielkość psa</label>
-      <select
-        id="size"
-        value={size}
-        onChange={(event) => updateSearchParam('size', event.target.value)}
-      >
-        <option value="all">Wszystkie psy</option>
-        <option value="small">Małe — do 5 kg</option>
-        <option value="medium">Średnie — powyżej 5 do 10 kg</option>
-        <option value="large">Duże — powyżej 10 kg</option>
-      </select>
+      <div className="dog-filters">
+        <div className="filter-field">
+          <label htmlFor="breed-search">Wyszukaj rasę</label>
+          <input
+            id="breed-search"
+            type="search"
+            value={searchQuery}
+            onChange={(event) => setSearchQuery(event.target.value)}
+            placeholder="Wpisz nazwę lub jej fragment"
+          />
+        </div>
+        <div className="filter-field">
+          <label htmlFor="sort">Sortuj według</label>
+          <select
+            id="sort"
+            value={sort}
+            onChange={(event) => updateSearchParam('sort', event.target.value)}
+          >
+            <option value="default">Kolejność domyślna</option>
+            <option value="name-asc">Nazwa A–Z</option>
+            <option value="price-asc">Cena rosnąco</option>
+            <option value="price-desc">Cena malejąco</option>
+          </select>
+        </div>
+        <div className="filter-field">
+          <label htmlFor="size">Wielkość psa</label>
+          <select
+            id="size"
+            value={size}
+            onChange={(event) => updateSearchParam('size', event.target.value)}
+          >
+            <option value="all">Wszystkie psy</option>
+            <option value="small">Małe — do 5 kg</option>
+            <option value="medium">Średnie — powyżej 5 do 10 kg</option>
+            <option value="large">Duże — powyżej 10 kg</option>
+          </select>
+        </div>
+      </div>
 
       {sortedDogs.length === 0 ? (
-        <p className="empty-message" role="status">Nie znaleziono żadnych ras</p>
+        <p className="empty-message" role="status">
+          Nie znaleziono żadnych ras
+        </p>
       ) : (
         <div className="dogs-grid">
           {sortedDogs.map((dog) => (

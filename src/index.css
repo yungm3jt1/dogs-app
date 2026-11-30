@@ -25,6 +25,19 @@ body {
 
 a {
   color: #275b35;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: #16371e;
+}
+
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+button:focus-visible {
+  outline: 3px solid #275b35;
+  outline-offset: 4px;
 }
 
 main {
@@ -40,6 +53,9 @@ main {
 }
 
 .dog-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   padding: 20px;
   border: 1px solid #d3d9cf;
   border-radius: 8px;
@@ -49,17 +65,53 @@ main {
 .dog-card h2 {
   margin-top: 0;
   font-size: 1.25rem;
+  overflow-wrap: anywhere;
 }
 
-.search-field {
+.dog-card p {
+  margin: 0 0 12px;
+}
+
+.dog-card a {
+  margin-top: auto;
+}
+
+.page-heading {
   display: flex;
-  flex-direction: column;
-  gap: 8px;
-  max-width: 420px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
   margin-bottom: 24px;
 }
 
-.search-field input {
+.page-heading h1,
+.favorites-count {
+  margin: 0;
+}
+
+.favorites-count {
+  padding: 8px 12px;
+  border-radius: 6px;
+  background-color: #e4ecdf;
+}
+
+.dog-filters {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+input,
+select {
   width: 100%;
   padding: 12px;
   border: 1px solid #7b8977;
@@ -74,4 +126,43 @@ main {
   border: 1px solid #d3d9cf;
   border-radius: 8px;
   background-color: #fff;
+}
+
+.dog-details {
+  max-width: 720px;
+  padding: 28px;
+  border: 1px solid #d3d9cf;
+  border-radius: 8px;
+  background-color: #fff;
+}
+
+button {
+  padding: 12px 16px;
+  border: 1px solid #275b35;
+  border-radius: 6px;
+  font: inherit;
+  color: #fff;
+  background-color: #275b35;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #1e4729;
+}
+
+button[aria-pressed='true'] {
+  color: #275b35;
+  background-color: #e4ecdf;
+}
+
+@media (max-width: 700px) {
+  .dog-filters {
+    grid-template-columns: 1fr;
+  }
+
+  main,
+  .navbar,
+  .dog-details {
+    padding: 20px;
+  }
 }
