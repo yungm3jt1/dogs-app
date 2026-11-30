@@ -1,0 +1,23 @@
+
+[
+  {"id": 1, "name": "Chihuahua", "weight": 2, "price": 3500, "description": "Mały, energiczny i odważny pies."},
+  {"id": 2, "name": "Yorkshire Terrier", "weight": 3, "price": 4000, "description": "Towarzyski pies o długiej, jedwabistej sierści."},
+  {"id": 3, "name": "Pomeranian", "weight": 3, "price": 7000, "description": "Mały pies o puszystej sierści i żywym charakterze."},
+  {"id": 4, "name": "Maltańczyk", "weight": 4, "price": 3500, "description": "Przyjazny pies o charakterystycznej białej sierści."},
+  {"id": 5, "name": "Papillon", "weight": 5, "price": 4500, "description": "Inteligentny pies o uszach przypominających skrzydła motyla."},
+  {"id": 6, "name": "Mops", "weight": 8, "price": 4000, "description": "Spokojny i towarzyski pies rodzinny."},
+  {"id": 7, "name": "Jamnik", "weight": 9, "price": 3000, "description": "Odważny pies o wydłużonym tułowiu."},
+  {"id": 8, "name": "Shih Tzu", "weight": 6, "price": 3200, "description": "Łagodny pies do towarzystwa o długiej sierści."},
+  {"id": 9, "name": "Jack Russell Terrier", "weight": 7, "price": 3500, "description": "Bardzo aktywny i inteligentny pies."},
+  {"id": 10, "name": "Boston Terrier", "weight": 10, "price": 5000, "description": "Przyjazny i energiczny pies do towarzystwa."},
+  {"id": 11, "name": "Labrador Retriever", "weight": 32, "price": 4500, "description": "Przyjazny, aktywny i popularny pies rodzinny."},
+  {"id": 12, "name": "Golden Retriever", "weight": 30, "price": 5000, "description": "Łagodny i inteligentny pies o złocistej sierści."},
+  {"id": 13, "name": "Owczarek niemiecki", "weight": 35, "price": 4000, "description": "Lojalny i inteligentny pies użytkowy."},
+  {"id": 14, "name": "Husky syberyjski", "weight": 23, "price": 3800, "description": "Wytrzymały pies o dużej potrzebie aktywności."},
+  {"id": 15, "name": "Border Collie", "weight": 18, "price": 4500, "description": "Inteligentny i bardzo aktywny pies pasterski."},
+  {"id": 16, "name": "Rottweiler", "weight": 48, "price": 4200, "description": "Silny, pewny siebie i lojalny pies."},
+  {"id": 17, "name": "Beagle", "weight": 12, "price": 3200, "description": "Wesoły pies myśliwski o doskonałym węchu."},
+  {"id": 18, "name": "Dalmatyńczyk", "weight": 27, "price": 4800, "description": "Aktywny pies o charakterystycznej cętkowanej sierści."},
+  {"id": 19, "name": "Akita Inu", "weight": 38, "price": 6000, "description": "Niezależny i wierny pies pochodzący z Japonii."},
+  {"id": 20, "name": "Bernardyn", "weight": 75, "price": 5500, "description": "Duży, spokojny i łagodny pies rodzinny."}
+]
