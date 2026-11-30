@@ -27,14 +27,14 @@ Aplikacja używa Vite, React, TypeScript, ESLint i React Router DOM. Stylizacja 
 
 ## Funkcjonalności
 
-- `/` — strona główna i opis aplikacji.
-- `/dogs` — 20 kart ras z nazwą, wagą, ceną i linkiem do szczegółów.
+- `/` - strona główna i opis aplikacji.
+- `/dogs` - 20 kart ras z nazwą, wagą, ceną i linkiem do szczegółów.
 - Wyszukiwanie fragmentów nazw bez uwzględniania wielkości liter.
 - Komunikat „Nie znaleziono żadnych ras” przy pustych wynikach.
-- Sortowanie: kolejność danych, nazwa A–Z, cena rosnąco i cena malejąco.
+- Sortowanie: kolejność danych, nazwa A-Z, cena rosnąco i cena malejąco.
 - Wielkość: małe do 5 kg włącznie, średnie powyżej 5 do 10 kg włącznie, duże powyżej 10 kg.
 - Wyszukiwanie, sortowanie i filtrowanie działają razem.
-- `/dogs/:id` — nazwa, waga, cena, pełny opis, przycisk ulubionych i powrót do listy.
+- `/dogs/:id` - nazwa, waga, cena, pełny opis, przycisk ulubionych i powrót do listy.
 - Niepoprawny lub nieistniejący identyfikator wyświetla „Nie znaleziono rasy psa”.
 - Dodawanie i usuwanie ulubionych, licznik na liście i zachowanie stanu między listą a szczegółami.
 - Responsywna siatka kart oraz kontrolki dostosowane do telefonu.
@@ -120,13 +120,13 @@ setFavoriteIds((currentIds) =>
 
 Funkcyjna aktualizacja dostaje aktualną wartość stanu od Reacta. Jeżeli identyfikator istnieje, `filter()` go usuwa; jeżeli nie istnieje, powstaje nowa tablica z dodatkowym identyfikatorem. Dzięki sprawdzeniu `includes()` nie powstają duplikaty. Nowy stan powoduje ponowne renderowanie rodzica i aktualizację dzieci korzystających z przekazywanych danych. `DogCard` i `DogDetails` nie przechowują własnych kopii ulubionych.
 
-## Sprawdzenie projektu — 30.11.2026
+## Sprawdzenie projektu - 30.11.2026
 
 ### Narzędzia automatyczne
 
-- `npm run lint` — zakończone bez błędów.
-- `npm run build` — zakończone bez błędów, w tym kompilacja TypeScript.
-- Walidacja JSON przez skrypt Node z asercjami — dokładnie 20 różnych nazw i unikatowych liczbowych identyfikatorów, wymagane pola, liczbowe dodatnie wagi i ceny, niepuste nazwy i opisy. Kategorie: 5 małych, 5 średnich, 10 dużych; obecne wagi graniczne 5 i 10 kg.
+- `npm run lint` - zakończone bez błędów.
+- `npm run build` - zakończone bez błędów, w tym kompilacja TypeScript.
+- Walidacja JSON przez skrypt Node z asercjami - dokładnie 20 różnych nazw i unikatowych liczbowych identyfikatorów, wymagane pola, liczbowe dodatnie wagi i ceny, niepuste nazwy i opisy. Kategorie: 5 małych, 5 średnich, 10 dużych; obecne wagi graniczne 5 i 10 kg.
 
 ### Sprawdzenie w przeglądarce
 
