@@ -1,5 +1,5 @@
 export interface Dog {
-	id: string;
+	id: number;
 	name: string;
 	weight: number;
 	price: number;
