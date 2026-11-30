@@ -1,9 +1,11 @@
 import { useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { useOutletContext, useSearchParams } from 'react-router-dom'
 import DogCard from '../components/DogCard'
 import dogs from '../data/dogs.json'
+import type { DogsOutletContext } from '../layouts/DogsLayout'
 
 function Dogs() {
+  const { favoriteIds } = useOutletContext<DogsOutletContext>()
   const [searchQuery, setSearchQuery] = useState('')
   const [searchParams, setSearchParams] = useSearchParams()
   const sortParam = searchParams.get('sort') ?? 'default'
@@ -53,6 +55,7 @@ function Dogs() {
   return (
     <>
       <h1>Rasy psów</h1>
+      <p className="favorites-count" role="status">Ulubione rasy: {favoriteIds.length}</p>
       <div className="search-field">
         <label htmlFor="breed-search">Wyszukaj rasę</label>
         <input
